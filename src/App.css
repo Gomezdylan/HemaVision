@@ -67,6 +67,10 @@
   background-color:#9256b5;
   transform: translateY(-3px);
 }
+
+
+/*--------------------------------Header--------------------------------------------------------*/
+
 .footer{
   display: flex;
   justify-content: space-between;
@@ -109,6 +113,9 @@
   height: 20px;
   width: 20px;
 }
+
+/*---------------------------------Footer-----------------------------------------------*/
+
 .app{ 
   /*Needed this section so the website could grow*/
   display: flex;
@@ -130,6 +137,8 @@ main {
 
   padding-top: 20px;
 }
+
+/*-------------------------------------Main Layout----------------------------------------------*/
 
 .image-upload{
   width: 70%;
@@ -189,6 +198,8 @@ main {
 }
 /*Need to add a hover to all the buttons including this one ^ */
 
+/*--------------------------------------Upload Image-------------------------------------*/
+
 
 .waiting-card{
   width: 70%;
@@ -198,6 +209,7 @@ main {
   padding: 40px;
   text-align: center;
   margin-top: 20px;
+  margin-bottom: 250px;
 
   background-color: white;
   border: 10px solid white;
@@ -213,6 +225,11 @@ main {
 .waiting-card h2{
   color: #43235F;
 }
+
+
+/*----------------------------------------Waitng for Analysis Card---------------------------*/
+
+
 .cell-classification{
   background-color: white;
   border-radius: 20px;
@@ -278,6 +295,7 @@ main {
   justify-content: space-between;
   margin-bottom: 6px;
   font-weight: 500;
+  text-transform: capitalize;
 }
 .bar{
   width: 100%;
@@ -291,6 +309,8 @@ main {
   background-color:rgb(95, 47, 165);
   border-radius: 10px;
 }
+
+/*-------------------------------------------Cell Classification------------------------------------*/
 
 .reviewer-feedback{
   width: 70%;
@@ -395,6 +415,10 @@ main {
   outline: none;
   border-color: #633c87;
 }
+
+/*--------------------------------------------Reviwer Feedback----------------------------------------*/
+
+
 .report-box{
   box-sizing: border-box;
   background-color: white;
@@ -433,6 +457,12 @@ main {
   height: auto;
   margin-right: 4px;
 }
+
+
+
+/*------------------------------------Download Report Card------------------------------------------*/
+
+
 .run-history{
   width: 80%;
   box-sizing: border-box;
@@ -520,6 +550,10 @@ main {
   border: 1px solid #dcc5ed;
   border-radius: 20px;
 }
+
+/*------------------------------------------History Page---------------------------------------*/
+
+
 .about-card{ /*also think this should be a draft for all cards. everyhting i always use here*/
   width: 80%;
   margin-left: auto;
@@ -575,8 +609,151 @@ main {
 
 }
 
+/*-------------------------------------------------------About Page------------------------------------------------*/
 
 
+.login-page{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  
+}
+
+.login-frame {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+
+.glass-square {
+  position: absolute;
+  z-index: 0;
+  transition: transform 180ms ease;
+  background: rgba(245, 194, 234, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+}
+
+.glass-top-left {
+  width: 80px;
+  height: 80px;
+  top: -10px;
+  left: 350px;
+}
+.glass-top-left:hover {
+  transform: translate(-5px, -5px);
+}
+
+.glass-top-right {
+  width: 130px;
+  height: 130px;
+  top: -65px;
+  right: 300px;
+  z-index: 2;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.glass-top-right:hover {
+  transform: translate(5px, -5px);
+}
+.glass-right {
+  width: 90px;
+  height: 90px;
+  top: 120px;
+  right: 340px;
+}
+.glass-right:hover {
+  transform: translate(5px);
+}
+.glass-bottom-right {
+  width: 68px;
+  height: 68px;
+  bottom: 170px;
+  right: 360px;
+  z-index: 2;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.glass-bottom-right:hover {
+  transform: translate(3px, 3px);
+}
+
+.login-card{
+  position: relative;
+  z-index: 1; /*Makes card in front of squares*/
+  margin-left: auto;
+  margin-right: auto;
+  width: 30%;
+  text-align: left;
+  background: rgba(245, 194, 234, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 22px;
+  padding: 40px;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-sizing: border-box;
+  margin-bottom: 200px;
+  box-shadow: 0 16px 32px rgba(54, 19, 76, 0.25);
+}
+.login-card h1{
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  
+}
+
+.login-card form{
+  text-align: left;
+  gap: 17px;
+  display: flex;
+  flex-direction: column;
+}
+.login-card input{
+  padding: 4px 4px 4px 12px;
+  color: white;
+  font-size: 13px;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.32);
+  border: rgba(255, 255, 255, 0.45);
+  border-radius: 24px;
+}
+.login-card input::placeholder{
+  color: white;
+  opacity: 1;
+}
+.login-card button{
+  width: 90%;
+  align-self: center;
+  margin-top: 25px;
+  color: white;
+  border: none;
+  border-radius: 24px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.32);
+  border: rgba(255, 255, 255, 0.45);
+}
+.login-card button:hover{
+  transform: translateY(-3px);
+}
+
+.login-access{
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12px;
+}
+.login-access span{
+  text-decoration: underline;
+}
+
+
+/*-------------------------------------------------------Login Page--------------------------------------------------*/
 
 /*For more consistent font/colors*/
 
@@ -623,3 +800,5 @@ main {
   font-size: 15px;
   line-height: 1.5;
 }
+
+/*--------------------------------------------------------Consisitent Font--------------------------------------*/

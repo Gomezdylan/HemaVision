@@ -25,7 +25,8 @@ function AnalysisResults( { results } ){ // gets information back from image upl
                 ))}
       
             </div>
-            <p>The model primarily focused on the central white blood cell when making its prediction. The Grad-CAM visualization highlights regions that contributed most strongly to the classification. Warmer colors indicate areas with greater influence on the model's decision.</p>            </div>
+            <p>The model primarily focused on the central white blood cell when making its prediction. The Grad-CAM visualization highlights regions that contributed most strongly to the classification. Warmer colors indicate areas with greater influence on the model's decision.</p>           
+             </div>
     );
 }
 

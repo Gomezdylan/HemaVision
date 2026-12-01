@@ -9,18 +9,20 @@ import AnalysisResults from "./components/AnalysisResults";
 import ReviewerFeedback from "./components/ReviewerFeedback";
 import WaitingCard from "./components/WaitingCard";
 import CellCard from "./components/CellCard";
+import Login from "./components/Login";
 // import DownloadReport from "./components/DownloadReport";
 import Log from "./components/Log";
 import About from "./components/About";
 
 function App(){
 
+  // {page !== "login" &&   }
   const [results, setResults] = useState(null); // prediction from image Upload and setResults updates this
   const [image, setImage] = useState(null);
-  const [page, setPage] = useState("analysis"); // Current page
+  const [page, setPage] = useState("login"); // Current page
   return(
     <div className="app">
-      <Header setPage={setPage} /> 
+      <Header setPage={setPage} />
 
       <main> 
         {page === "analysis" && ( // Main Page Code
@@ -43,12 +45,12 @@ function App(){
           </>
         )}
 
+        {page === "login" && <Login />}
         {page === "history" && <Log />}
         {page === "about" && <About />}
       </main>
 
-      <Footer /> 
-
+      {page !== "login" && <Footer />}
     </div>
   );
 }
