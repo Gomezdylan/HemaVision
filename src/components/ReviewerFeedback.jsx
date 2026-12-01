@@ -43,7 +43,7 @@ function ReviewerFeedback({ runID }){
                         type="radio"
                         name="feedback"
                         value="agree"
-                        onChange={() => setReview("reject")}
+                        onChange={() => setReview("accept")}
                     
                     />
                     <span className="feedback-icon"> ✓ </span>

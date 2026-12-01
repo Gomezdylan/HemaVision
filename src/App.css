@@ -122,10 +122,10 @@ main {
   background: linear-gradient( /*might keep this*/
     180deg,
     #4C2876 0%,
-    #70408D 15%,
-    #A976B1 35%,
+    #9161af 15%,
+    #b27fba 35%,
     #D6B8D8 55%,
-    #F3ECF5 75%
+    #eadfed 75%
   );
 
   padding-top: 20px;
@@ -264,18 +264,26 @@ main {
   width: 100%;
   border: 1px solid rgba(95, 47, 165, 0.2);
   border-radius: 12px;
-  padding: 5px;
+  padding: 20px;
+  box-sizing: border-box;
 }
 .probability{
   margin-bottom: 15px;
 }
+.probability:last-child{ /*Clean up area below lymphocyte*/
+  margin-bottom: 0;
+}
 .probability-label{
   display: flex;
-  justify-content: space-between
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-weight: 500;
 }
 .bar{
   width: 100%;
   height: 12px;
+  background-color: #eee6f4;
+  border-radius: 90px;
 }
 
 .bar-fill {
@@ -349,7 +357,7 @@ main {
   padding: 10px;
   border-radius: 8px;
   font-size: 15px;
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-family: inherit;
   color: #82758C;
   background: white;
   resize: vertical;
@@ -378,7 +386,7 @@ main {
   padding: 10px;
   border-radius: 8px;
   font-size: 15px;
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-family: inherit; /*Keep same font as we already have*/
   color: #82758C;
   background: white;
   resize: vertical;
@@ -506,4 +514,112 @@ main {
 }
 .run-details{
   text-align: left;
+  margin-top: 24px;
+  padding: 12px 12px 12px 12px;
+  background-color: #f5effa;
+  border: 1px solid #dcc5ed;
+  border-radius: 20px;
+}
+.about-card{ /*also think this should be a draft for all cards. everyhting i always use here*/
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: white;
+  margin-top: 25px;
+  border-radius: 10px;
+  padding: 24px;
+  box-sizing: border-box;
+  margin-bottom: 80px;
+}
+.about-card h1{
+  text-align: left;
+  color: #43235f;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 18px;
+  margin-top: 0;
+}
+.about-card p{ /* want to make the fonts look more professional. Going to use this and the header as drafts to change the other ones*/
+  color: #51465c;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.75;
+  text-align: left;
+}
+.team-card{
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: white;
+  margin-top: 25px;
+  border-radius: 10px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+.team-card h1{
+  text-align: left;
+  color: #43235f;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 18px;
+  margin-top: 0;
+}
+.grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+
+}
+
+
+
+
+/*For more consistent font/colors*/
+
+
+.app{
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: #51465c;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/*Headers on Main Page*/
+.image-upload h2,
+.waiting-card h2,
+.cell-classification h2,
+.reviewer-feedback h2,
+.report-box h2 {
+  color: #43235f;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+  margin: 0 0 12px;
+}
+/*Smaller Headings on Main Page*/
+.image-box h2,
+.result-box h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+/*Smaller p on the main page*/
+.image-upload p,
+.waiting-card p,
+.cell-classification p,
+.report-box p {
+  color: #62556e;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.reviewer-name input,
+.reviewer-comments textarea {
+  color: #51465c;
+  font-size: 15px;
+  line-height: 1.5;
 }

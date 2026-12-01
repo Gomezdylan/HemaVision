@@ -9,8 +9,9 @@ import AnalysisResults from "./components/AnalysisResults";
 import ReviewerFeedback from "./components/ReviewerFeedback";
 import WaitingCard from "./components/WaitingCard";
 import CellCard from "./components/CellCard";
-import DownloadReport from "./components/DownloadReport";
+// import DownloadReport from "./components/DownloadReport";
 import Log from "./components/Log";
+import About from "./components/About";
 
 function App(){
 
@@ -36,7 +37,6 @@ function App(){
             runID={results?.run_id}
           
           />
-          <DownloadReport />
 
               </>
             )}
@@ -44,6 +44,7 @@ function App(){
         )}
 
         {page === "history" && <Log />}
+        {page === "about" && <About />}
       </main>
 
       <Footer /> 
