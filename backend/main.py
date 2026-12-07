@@ -1,7 +1,7 @@
 from fastapi import APIRouter,FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
-from backend.app.routers import predict, runs
+from backend.app.routers import predict, runs, auth, createUser
 from backend.app.database.connection import initialize_database
 from backend.app.services.model_service import load_model
 
@@ -21,6 +21,8 @@ app = FastAPI(lifespan = lifespan)
 # routers
 app.include_router(predict.router, prefix="/predict", tags=["predict"])
 app.include_router(runs.router, prefix="/runs", tags=["runs"])
+app.include_router(auth.router, prefix="/auth", tags=["auth"])
+app.include_router(createUser.router, prefix="/createUser", tags=["createUser"])
 
 initialize_database()
 
