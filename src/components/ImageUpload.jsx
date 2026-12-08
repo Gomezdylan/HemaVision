@@ -11,10 +11,18 @@ function ImageUpload( {setResults, setImage} ){
 
             <input
                 type="file"
-                accept=".jpg,.png,.jpeg"
+                accept=".jpg,jpeg,.png"
                 onChange={(event) => {
                     const file = event.target.files[0]; // what the user uploads
                     if (!file) return;
+
+                    console.log(file.name, file.type);
+
+                    if(file.type !== "image/jpeg" && file.type !== "image/png"){
+                        alert("Please Choose a JPG or PNG image.");
+                        event.target.value = "";
+                        return;
+                    }
 
                     setImage(file);
 

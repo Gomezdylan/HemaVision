@@ -464,12 +464,13 @@ main {
 
 
 .run-history{
-  width: 80%;
+  width: 88%;
   box-sizing: border-box;
   margin-left: auto;
   margin-right: auto;
   padding: 10px;
   margin-top: 50px;
+  margin-bottom: 50px;
 
   background-color: white;
   border: 10px solid white;
@@ -550,6 +551,27 @@ main {
   border: 1px solid #dcc5ed;
   border-radius: 20px;
 }
+.history-actions{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.open-btn{
+  background-color: white;
+  color: #6c308f;
+  border: 1px solid;
+  border-radius: 8px;
+  padding: 10px 20px 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+  white-space: nowrap;
+}
+.open-btn:hover{
+  background-color: #a88ab8;
+  transform: translateY(-2px);
+}
 
 /*------------------------------------------History Page---------------------------------------*/
 
@@ -559,7 +581,7 @@ main {
   margin-left: auto;
   margin-right: auto;
   background-color: white;
-  margin-top: 25px;
+  margin-top: 100px;
   border-radius: 10px;
   padding: 24px;
   box-sizing: border-box;
@@ -591,6 +613,7 @@ main {
   border-radius: 10px;
   padding: 24px;
   box-sizing: border-box;
+  margin-bottom: 150px;
 }
 .team-card h1{
   text-align: left;
@@ -750,6 +773,7 @@ main {
 }
 .login-access span{
   text-decoration: underline;
+  cursor: pointer;
 }
 
 

@@ -1,6 +1,6 @@
 import { useEffect, useState} from "react"; // grab the runs from queries.py 
 
-function Log(){
+function Log({ onOpenRun}){
     const [runs, setRuns] = useState([]);
     const [page, setPage] = useState(1);
     const runsPerPage = 5;
@@ -78,14 +78,24 @@ function Log(){
                             <td>{run.model_version}</td>
                             <td>{getReview(run.review)}</td>
                             <td>
-                               <button
-                                    className="view-btn" 
-                                    type="button"
-                                    onClick={() => setSelectedRun(run)} 
-                                >
-                                    View
-                                </button>
-                            </td>
+                                <div className="history-actions">
+                                    <button
+                                            className="view-btn" 
+                                            type="button"
+                                            onClick={() => setSelectedRun(run)} 
+                                        >
+                                            View
+                                        </button>
+                                        <button
+                                            className="open-btn"
+                                            type="button"
+                                            onClick={() => onOpenRun(run)}
+                                        >
+                                            Open Analysis
+                                        </button>
+                                    </div>
+                                </td>
+
                         </tr>
 
                         ))}

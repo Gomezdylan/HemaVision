@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-function ReviewerFeedback({ runID }){
+function ReviewerFeedback({ runID, onFeedbackSaved}){
     const [ review, setReview] = useState("");
     const [ comments, setComments] = useState("");
 
@@ -24,7 +24,10 @@ function ReviewerFeedback({ runID }){
             if(!response.ok){
                 throw new Error("Oh no");
             }
-            alert("Successful save");
+            alert("Successful save! Upload more images for more analysis.");
+            if(onFeedbackSaved){
+                onFeedbackSaved();
+            }
         } catch(error){
             console.error(error);
         }
