@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { apiFetch } from "../api";
 
 // Points at the FastAPI backend. uvicorn's default port is 8000.
 // Move this to an environment variable (import.meta.env.VITE_API_URL)
@@ -31,7 +32,7 @@ export default function HeatmapUploader() {
     formData.append("file", file);
 
     try {
-      const response = await fetch(`${API_URL}/predict`, {
+      const response = await apiFetch(`${API_URL}/predict`, {
         method: "POST",
         body: formData,
       });

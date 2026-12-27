@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { apiFetch, setToken } from "../api";
 
 function Login({onLoginSuccess, onRequestAccess}){
     const [loginMessage, setLoginMessage] = useState("");
@@ -10,7 +11,7 @@ async function handleSignIn(event) {
     const formData = new FormData(event.currentTarget);
 
     try{
-        const response = await fetch("http://localhost:8000/auth", {
+        const response = await apiFetch("http://localhost:8000/auth", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -20,6 +21,8 @@ async function handleSignIn(event) {
         });
 
         if(response.ok) {
+            const data = await response.json();
+            setToken(data.access_token);
             onLoginSuccess();
         } else if( response.status === 401) {
             setLoginMessage("Invalid email or password");

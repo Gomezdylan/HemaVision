@@ -1,9 +1,10 @@
-from fastapi import APIRouter,FastAPI, UploadFile, File, HTTPException
+from fastapi import APIRouter,FastAPI, UploadFile, File, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
-from backend.app.routers import predict, runs, auth, createUser
+from backend.app.routers import predict, review, auth, createUser
 from backend.app.database.connection import initialize_database
 from backend.app.services.model_service import load_model
+from backend.app.authentication.dependencies import (get_current_user, require_admin)
 
 # Initizallizing Model for the lifespan of the app
 @asynccontextmanager
@@ -19,8 +20,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan = lifespan)
 
 # routers
-app.include_router(predict.router, prefix="/predict", tags=["predict"])
-app.include_router(runs.router, prefix="/runs", tags=["runs"])
+app.include_router(predict.router, prefix="/predict", tags=["predict"],dependencies=[Depends(get_current_user)])
+app.include_router(review.router, prefix="/runs", tags=["runs"], dependencies=[Depends(get_current_user)])
 app.include_router(auth.router, prefix="/auth", tags=["auth"])
 app.include_router(createUser.router, prefix="/createUser", tags=["createUser"])
 
@@ -40,3 +41,4 @@ app.add_middleware(
 def home():
     return {"message": "HemaVision backend is running!"}
 ## visit localhost:8000 t0 see message to backend
+

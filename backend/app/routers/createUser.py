@@ -1,5 +1,6 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
+from typing import Literal
 
 from backend.app.database.user_queries import create_user, get_user_by_email
 from backend.app.authentication.security import hash_password, verify_password
@@ -11,7 +12,7 @@ router = APIRouter()
 class CreateUserRequest(BaseModel):
     email:str
     password:str
-    role: str
+    role: Literal["admin", "developer", "pathologist"]
 
 @router.post("")
 def add_user(request: CreateUserRequest):

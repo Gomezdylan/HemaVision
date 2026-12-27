@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { apiFetch } from "../api";
 
 function ReviewerFeedback({ runID, onFeedbackSaved}){
     const [ review, setReview] = useState("");
@@ -7,10 +8,10 @@ function ReviewerFeedback({ runID, onFeedbackSaved}){
     // Updating the reviewer feednack to database with a button
     async function saveFeedback(){
         try {
-            const response = await fetch(
+            const response = await apiFetch(
                 `http://localhost:8000/runs/${runID}/review`, // look up that current ID
                 {
-                    method: "Patch", // update
+                    method: "PATCH", // update
                     headers: {
                         "Content-Type": "application/json",
                     },
