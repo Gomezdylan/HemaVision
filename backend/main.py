@@ -23,7 +23,7 @@ app = FastAPI(lifespan = lifespan)
 app.include_router(predict.router, prefix="/predict", tags=["predict"],dependencies=[Depends(get_current_user)])
 app.include_router(review.router, prefix="/runs", tags=["runs"], dependencies=[Depends(get_current_user)])
 app.include_router(auth.router, prefix="/auth", tags=["auth"])
-app.include_router(createUser.router, prefix="/createUser", tags=["createUser"])
+app.include_router(createUser.router, prefix="/createUser", tags=["createUser"], dependencies=[Depends(require_admin)])
 
 initialize_database()
 

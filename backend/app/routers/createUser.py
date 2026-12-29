@@ -3,7 +3,7 @@ from pydantic import BaseModel
 from typing import Literal
 
 from backend.app.database.user_queries import create_user, get_user_by_email
-from backend.app.authentication.security import hash_password, verify_password
+from backend.app.authentication.passwords import hash_password, verify_password
 
 import sqlite3
 
@@ -14,8 +14,12 @@ class CreateUserRequest(BaseModel):
     password:str
     role: Literal["admin", "developer", "pathologist"]
 
+#Create User
 @router.post("")
 def add_user(request: CreateUserRequest):
+    if "@" not in request.email:
+        raise HTTPException(status_code=422, detail = "Invalid email address")
+    
     password_hash = hash_password(request.password)
 
     try:
