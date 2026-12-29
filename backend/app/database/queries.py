@@ -2,19 +2,21 @@ import json
 
 from backend.app.database.connection import get_connection
 
-def save_run(image_hash, model_version, prediction, probabilities):
+def save_run(user_id, image_hash, model_version, prediction, probabilities):
     with get_connection() as conn:
         cursor = conn.execute(
             """
             INSERT INTO runs (
+                user_id,
                 image_hash,
                 model_version,
                 prediction,
                 probs
             )
-            VALUES (?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?)
             """,
             (
+                user_id,
                 image_hash,
                 model_version,
                 prediction,
@@ -25,14 +27,15 @@ def save_run(image_hash, model_version, prediction, probabilities):
         return cursor.lastrowid
 
 
-def get_runs():
+def get_runs(user_id: int):
     with get_connection() as conn:
         rows = conn.execute(
-            """ 
-            SELECT * FROM runs
-            ORDER BY 
-            timestamp DESC, id DESC
             """
+            SELECT * FROM runs
+            WHERE user_id = ?
+            ORDER BY timestamp DESC, id DESC
+            """,
+            (user_id,)
         ).fetchall()
 
         runs = [dict(row) for row in rows]
@@ -42,15 +45,21 @@ def get_runs():
 
         return runs
 
-def update_review(run_id: int, review: str, comments: str | None = None):
+
+def update_review(
+    run_id: int,
+    user_id: int,
+    review: str,
+    comments: str | None = None
+):
     with get_connection() as conn:
         cursor = conn.execute(
             """
             UPDATE runs
             SET review = ?, comments = ?
-            WHERE id = ?
+            WHERE id = ? AND user_id = ?
             """,
-            (review, comments, run_id)
+            (review, comments, run_id, user_id)
         )
 
         return cursor.rowcount > 0

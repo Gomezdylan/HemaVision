@@ -1,9 +1,10 @@
 import io
 import hashlib
 
-from fastapi import APIRouter,FastAPI, UploadFile, File, HTTPException, Request
+from fastapi import APIRouter,FastAPI, UploadFile, File, HTTPException, Request, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from backend.app.services.image_upload import validate_image, image_to_base64_png
+from backend.app.authentication.dependencies import get_current_user
 
 ##importing sample model
 import numpy as np
@@ -30,7 +31,7 @@ PREPROCESS = transforms.Compose([
 
 
 @router.post("",)
-async def predict(request: Request, file: UploadFile = File(...)):
+async def predict(request: Request, file: UploadFile = File(...),current_user: dict = Depends(get_current_user)):
 
     # Read the uploaded image
     image_bytes = await file.read()
@@ -75,9 +76,10 @@ async def predict(request: Request, file: UploadFile = File(...)):
 
     model_version = "hemavision_resnet18_v1_best"
     run_id = save_run(
-        image_hash = hashlib.sha256(image_bytes).hexdigest(),
-        model_version = model_version,
-        prediction = CATEGORIES[pred_class],
+        user_id=current_user["id"],
+        image_hash=hashlib.sha256(image_bytes).hexdigest(),
+        model_version=model_version,
+        prediction=CATEGORIES[pred_class],
         probabilities=probabilities
     )
     
