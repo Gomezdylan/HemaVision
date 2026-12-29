@@ -33,7 +33,7 @@ db/
 !models/hemavision_resnet18_v1_best.pth
 .env
 .env.*
-!.env.example
+!.env.development
 
 # Python / FastAPI backend
 .venv/

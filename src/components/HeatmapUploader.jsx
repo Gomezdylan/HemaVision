@@ -4,7 +4,6 @@ import { apiFetch } from "../api";
 // Points at the FastAPI backend. uvicorn's default port is 8000.
 // Move this to an environment variable (import.meta.env.VITE_API_URL)
 // once there's a real deployed backend URL instead of localhost.
-const API_URL = "http://localhost:8000";
 
 export default function HeatmapUploader() {
   const [previewUrl, setPreviewUrl] = useState(null);
@@ -32,7 +31,7 @@ export default function HeatmapUploader() {
     formData.append("file", file);
 
     try {
-      const response = await apiFetch(`${API_URL}/predict`, {
+      const response = await apiFetch(`/predict`, {
         method: "POST",
         body: formData,
       });
@@ -44,7 +43,7 @@ export default function HeatmapUploader() {
       setConfidence(data.confidence);
       setHeatmapUrl(data.heatmap);
     } catch (err) {
-      setError("Could not get a prediction. Is the backend running on port 8000?");
+      setError("Could not get a prediction. Please try again");
       console.error(err);
     } finally {
       setLoading(false);

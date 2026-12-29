@@ -14,7 +14,7 @@ function Log({ onOpenRun}){
     useEffect(() => {
         async function loadRuns(){
         try {
-            const response = await apiFetch("http://localhost:8000/runs");
+            const response = await apiFetch("/runs");
 
             if(!response.ok){ // Houston we have a problem
                 throw new Error("Runs are bugging. Fix your Code!!!")

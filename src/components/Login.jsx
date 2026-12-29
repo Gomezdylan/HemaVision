@@ -11,7 +11,7 @@ async function handleSignIn(event) {
     const formData = new FormData(event.currentTarget);
 
     try{
-        const response = await apiFetch("http://localhost:8000/auth", {
+        const response = await apiFetch("/auth", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({

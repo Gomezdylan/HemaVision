@@ -9,7 +9,7 @@ function ReviewerFeedback({ runID, onFeedbackSaved}){
     async function saveFeedback(){
         try {
             const response = await apiFetch(
-                `http://localhost:8000/runs/${runID}/review`, // look up that current ID
+                `/runs/${runID}/review`, // look up that current ID
                 {
                     method: "PATCH", // update
                     headers: {
