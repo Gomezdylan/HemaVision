@@ -29,7 +29,7 @@ function ImageUpload( {setResults, setImage} ){
 
                     const formData = new FormData();
                     formData.append("file", file);
-                    apiFetch("http://127.0.0.1:8000/predict",{ // FastAPI server where predict is
+                    apiFetch("/predict",{ // FastAPI server where predict is
                         method: "POST", // Sending the data
                         body: formData // the image upload
                     })

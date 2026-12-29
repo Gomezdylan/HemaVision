@@ -1,9 +1,10 @@
 from getpass import getpass
 
-from backend.app.authentication.security import hash_password
+from backend.app.authentication.passwords import hash_password
 from backend.app.database.user_queries import create_user, get_user_by_email
 from backend.app.database.connection import initialize_database
 
+#Create admin script. Intended to create the first user in the database for deployment
 def main():
     initialize_database()
 

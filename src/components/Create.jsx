@@ -11,7 +11,7 @@ async function handleCreateAccount(event) {
     const formData = new FormData(event.currentTarget);
 
     try{
-        const response = await apiFetch("http://localhost:8000/createUser", {
+        const response = await apiFetch("/createUser", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
