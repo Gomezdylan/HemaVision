@@ -1,22 +1,15 @@
 import jwt
 
 from fastapi import Depends, HTTPException
-from fastapi.security import (
-    HTTPBearer,
-    HTTPAuthorizationCredentials
-)
+from fastapi.security import  HTTPBearer, HTTPAuthorizationCredentials
 
 from backend.app.authentication.tokens import decode_access_token
 from backend.app.database.user_queries import get_user_by_id
 
-
 bearer_scheme = HTTPBearer(auto_error=False)
 
-
-def get_current_user(
-    credentials: HTTPAuthorizationCredentials | None
-    = Depends(bearer_scheme)
-):
+# Gets current user for HTTP autherization
+def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme)):
 
     unauthorized = HTTPException(
         status_code=401,
@@ -48,7 +41,7 @@ def get_current_user(
         "role": user["role"]
     }
 
-
+#Requires admin for access
 def require_admin(
     current_user = Depends(get_current_user)
 ):

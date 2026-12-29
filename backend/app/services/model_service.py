@@ -4,6 +4,7 @@ from torchvision.models import resnet18
 
 PATH = "HemavisionModel/hemavision_resnet18_v1_best.pth"
 
+
 def load_model():
     # Load the trained checkpoint onto the CPU
     checkpoint = torch.load(

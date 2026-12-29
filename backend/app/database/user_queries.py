@@ -1,6 +1,7 @@
 import json
 from backend.app.database.connection import get_connection
 
+
 def create_user(email: str, password_hash: str, role: str):
     with get_connection() as conn:
         cursor = conn.execute("""
@@ -14,6 +15,7 @@ def create_user(email: str, password_hash: str, role: str):
 
         return cursor.lastrowid
 
+
 def get_user_by_email(email: str):
     with get_connection() as conn:
         row = conn.execute("""
@@ -22,6 +24,7 @@ def get_user_by_email(email: str):
         """,(email,)).fetchone()
 
         return dict(row) if row is not None else None
+
 
 def get_user_by_id(id: int):
     with get_connection() as conn: 

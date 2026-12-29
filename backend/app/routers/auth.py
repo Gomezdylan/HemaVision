@@ -2,17 +2,16 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 from backend.app.database.user_queries import get_user_by_email
-from backend.app.authentication.security import verify_password
+from backend.app.authentication.passwords import verify_password
 from backend.app.authentication.tokens import create_access_token
 
 router = APIRouter()
-
 
 class LoginRequest(BaseModel):
     email: str
     password: str
 
-
+#Login Endpoint
 @router.post("")
 def login(request: LoginRequest):
 

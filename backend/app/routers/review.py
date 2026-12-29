@@ -10,10 +10,14 @@ class ReviewRequest(BaseModel):
     review: Literal["accept", "reject"]
     comments: str | None = None
 
+
+# Fetch runs
 @router.get("")
 def list_runs(current_user: dict = Depends(get_current_user)):
     return get_runs(user_id=current_user["id"])
 
+
+# Review Endpoint
 @router.patch("/{run_id}/review")
 def review_run(run_id: int, data: ReviewRequest, current_user: dict = Depends(get_current_user)):
     updated = update_review(

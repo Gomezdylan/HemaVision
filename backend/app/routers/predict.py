@@ -30,6 +30,7 @@ PREPROCESS = transforms.Compose([
 ])
 
 
+#Predict endpoint
 @router.post("",)
 async def predict(request: Request, file: UploadFile = File(...),current_user: dict = Depends(get_current_user)):
 
